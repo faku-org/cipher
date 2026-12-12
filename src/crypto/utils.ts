@@ -75,13 +75,7 @@ export async function hkdf(
   info: string,
   length: number = 32
 ): Promise<Uint8Array> {
-  const key = await crypto.subtle.importKey(
-    "raw",
-    ikm,
-    "HKDF",
-    false,
-    ["deriveBits"]
-  );
+  const key = await crypto.subtle.importKey("raw", ikm, "HKDF", false, ["deriveBits"]);
 
   const bits = await crypto.subtle.deriveBits(
     {

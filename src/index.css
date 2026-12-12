@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy-950: #0F2854;
-  --color-navy-900: #152F5E;
-  --color-navy-800: #1C3A6E;
-  --color-blue-700: #1C4D8D;
-  --color-blue-500: #2C6EB0;
-  --color-mid-400: #4988C4;
-  --color-sky-300: #7AB8E0;
-  --color-sky-200: #A0D0EA;
-  --color-sky-100: #BDE8F5;
-  --color-sky-50: #E0F3FA;
+  --color-navy-950: #0f2854;
+  --color-navy-900: #152f5e;
+  --color-navy-800: #1c3a6e;
+  --color-blue-700: #1c4d8d;
+  --color-blue-500: #2c6eb0;
+  --color-mid-400: #4988c4;
+  --color-sky-300: #7ab8e0;
+  --color-sky-200: #a0d0ea;
+  --color-sky-100: #bde8f5;
+  --color-sky-50: #e0f3fa;
 
   --font-sans: "DM Sans", sans-serif;
   --font-mono: "DM Mono", monospace;
@@ -52,7 +52,9 @@ body {
 }
 
 /* Focus ring */
-input:focus, textarea:focus, button:focus-visible {
+input:focus,
+textarea:focus,
+button:focus-visible {
   outline: 2px solid var(--color-mid-400);
   outline-offset: 2px;
 }

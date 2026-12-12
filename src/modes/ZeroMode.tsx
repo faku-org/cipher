@@ -29,9 +29,7 @@ export default function ZeroMode({ identity }: Props) {
   const [cipherInput, setCipherInput] = useState("");
   const [decryptedOutput, setDecryptedOutput] = useState<string | null>(null);
 
-  const publicKeyBase64 = identity.publicKey
-    ? base64url(identity.publicKey)
-    : "";
+  const publicKeyBase64 = identity.publicKey ? base64url(identity.publicKey) : "";
 
   const handleEncrypt = async (e: FormEvent) => {
     e.preventDefault();
@@ -52,13 +50,26 @@ export default function ZeroMode({ identity }: Props) {
       // Decode recipient's pubkey from base64url
       let pubkeyBytes: Uint8Array;
       try {
-        pubkeyBytes = Uint8Array.from(atob(recipientPubkey.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+        pubkeyBytes = Uint8Array.from(
+          atob(recipientPubkey.replace(/-/g, "+").replace(/_/g, "/")),
+          (c) => c.charCodeAt(0)
+        );
         // Re-encode as base64url for consistency
         const clean = base64url(pubkeyBytes);
-        pubkeyBytes = Uint8Array.from(atob(clean.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+        pubkeyBytes = Uint8Array.from(atob(clean.replace(/-/g, "+").replace(/_/g, "/")), (c) =>
+          c.charCodeAt(0)
+        );
       } catch {
         // Try base64url decode
-        pubkeyBytes = Uint8Array.from(atob(recipientPubkey.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(recipientPubkey.length / 4) * 4, "=")), c => c.charCodeAt(0));
+        pubkeyBytes = Uint8Array.from(
+          atob(
+            recipientPubkey
+              .replace(/-/g, "+")
+              .replace(/_/g, "/")
+              .padEnd(Math.ceil(recipientPubkey.length / 4) * 4, "=")
+          ),
+          (c) => c.charCodeAt(0)
+        );
       }
 
       if (pubkeyBytes.length !== 32) {
@@ -93,9 +104,7 @@ export default function ZeroMode({ identity }: Props) {
       setDecryptedOutput(plaintext);
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Decryption failed — wrong key or corrupted data"
+        err instanceof Error ? err.message : "Decryption failed — wrong key or corrupted data"
       );
     }
     setLoading(false);
@@ -127,9 +136,7 @@ export default function ZeroMode({ identity }: Props) {
       {/* Identity Card */}
       <div className="glass rounded-xl p-4">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs text-slate-500 uppercase tracking-wider">
-            Identity
-          </span>
+          <span className="text-xs text-slate-500 uppercase tracking-wider">Identity</span>
           <button
             onClick={() => handleCopy(publicKeyBase64, "Public key copied")}
             className="text-xs text-sky-300 hover:text-sky-200 transition-colors"
@@ -137,12 +144,8 @@ export default function ZeroMode({ identity }: Props) {
             {copyFeedback === "Public key copied" ? "✓ Copied" : "Copy pubkey"}
           </button>
         </div>
-        <p className="font-serif text-xl text-sky-100 mb-1">
-          {identity.username}
-        </p>
-        <p className="font-mono text-xs text-slate-500 break-all">
-          {publicKeyBase64}
-        </p>
+        <p className="font-serif text-xl text-sky-100 mb-1">{identity.username}</p>
+        <p className="font-mono text-xs text-slate-500 break-all">{publicKeyBase64}</p>
       </div>
 
       {/* Tab switcher */}
@@ -173,9 +176,7 @@ export default function ZeroMode({ identity }: Props) {
       {tab === "encrypt" && (
         <form onSubmit={handleEncrypt} className="glass rounded-xl p-4 space-y-3">
           <div>
-            <label className="block text-xs text-slate-400 mb-1">
-              Recipient's Public Key
-            </label>
+            <label className="block text-xs text-slate-400 mb-1">Recipient's Public Key</label>
             <input
               type="text"
               value={recipientPubkey}
@@ -186,9 +187,7 @@ export default function ZeroMode({ identity }: Props) {
           </div>
 
           <div>
-            <label className="block text-xs text-slate-400 mb-1">
-              Message
-            </label>
+            <label className="block text-xs text-slate-400 mb-1">Message</label>
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -198,9 +197,7 @@ export default function ZeroMode({ identity }: Props) {
             />
           </div>
 
-          {error && (
-            <p className="text-red-400 text-xs">{error}</p>
-          )}
+          {error && <p className="text-red-400 text-xs">{error}</p>}
 
           <button
             type="submit"
@@ -249,9 +246,7 @@ export default function ZeroMode({ identity }: Props) {
       {tab === "decrypt" && (
         <form onSubmit={handleDecrypt} className="glass rounded-xl p-4 space-y-3">
           <div>
-            <label className="block text-xs text-slate-400 mb-1">
-              Cipher Text
-            </label>
+            <label className="block text-xs text-slate-400 mb-1">Cipher Text</label>
             <textarea
               value={cipherInput}
               onChange={(e) => setCipherInput(e.target.value)}
@@ -261,9 +256,7 @@ export default function ZeroMode({ identity }: Props) {
             />
           </div>
 
-          {error && (
-            <p className="text-red-400 text-xs">{error}</p>
-          )}
+          {error && <p className="text-red-400 text-xs">{error}</p>}
 
           <button
             type="submit"
@@ -277,9 +270,7 @@ export default function ZeroMode({ identity }: Props) {
             <div className="space-y-1">
               <span className="text-xs text-green-400">✓ Decrypted</span>
               <div className="bg-navy-900/50 border border-green-800/30 rounded-lg px-3 py-3">
-                <p className="text-sm text-sky-100 whitespace-pre-wrap">
-                  {decryptedOutput}
-                </p>
+                <p className="text-sm text-sky-100 whitespace-pre-wrap">{decryptedOutput}</p>
               </div>
             </div>
           )}

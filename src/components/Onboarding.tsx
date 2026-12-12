@@ -37,8 +37,18 @@ export default function Onboarding({ onOnboard }: Props) {
       <div className="glass rounded-xl p-6 space-y-4">
         <div className="text-center">
           <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-blue-700/30 flex items-center justify-center">
-            <svg className="w-6 h-6 text-sky-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            <svg
+              className="w-6 h-6 text-sky-200"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1.5}
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+              />
             </svg>
           </div>
           <p className="text-amber-400/80 text-xs font-medium mb-1">⚠ No recovery</p>
@@ -70,9 +80,7 @@ export default function Onboarding({ onOnboard }: Props) {
           />
         </div>
 
-        {error && (
-          <p className="text-red-400 text-xs text-center">{error}</p>
-        )}
+        {error && <p className="text-red-400 text-xs text-center">{error}</p>}
 
         <button
           type="submit"

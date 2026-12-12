@@ -18,8 +18,11 @@ Built as part of the Eternum / Itica SAS ecosystem.
 - [x] Onboarding: passphrase → deterministic identity
 
 ### 🔜 Phase 2 — Share Mode
+
 ### 🔜 Phase 3 — File Encryption (Web Worker)
+
 ### 🔜 Phase 4 — P2P Mode (WebRTC + signaling server)
+
 ### 🔜 Phase 5 — Opt-in Peer Storage
 
 ## Tech Stack
