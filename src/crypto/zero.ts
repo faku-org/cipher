@@ -68,11 +68,11 @@ export async function zeroDecrypt(
     await crypto.subtle.decrypt(
       {
         name: "AES-GCM",
-        iv: payload.nonce,
+        iv: new Uint8Array(payload.nonce),
         tagLength: AES_TAG_LENGTH,
       },
       aesKey,
-      payload.ciphertext
+      new Uint8Array(payload.ciphertext)
     )
   );
 
