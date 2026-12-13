@@ -4,12 +4,6 @@ import { describe, test, expect } from "bun:test";
 // Note: X25519 may not be fully available in Bun's Web Crypto implementation;
 // the full crypto flow is primarily designed for browser runtime
 
-// eslint-disable-next-line
-const testUtils = async () => {
-  const mod = await import("../utils");
-  return mod;
-};
-
 describe("Crypto Utilities", () => {
   test("base64url roundtrip", async () => {
     const { base64url, base64urlDecode, encodeText, decodeText } = await import("../utils");

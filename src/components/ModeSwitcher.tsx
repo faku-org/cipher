@@ -24,9 +24,7 @@ export default function ModeSwitcher({ current, onChange }: Props) {
               : "text-slate-500 hover:text-slate-300 hover:bg-cipher-hover"
           }`}
         >
-          <span
-            className={`mode-dot ${current === m.key ? "active" : "inactive"}`}
-          />
+          <span className={`mode-dot ${current === m.key ? "active" : "inactive"}`} />
           {m.label}
         </button>
       ))}

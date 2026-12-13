@@ -24,9 +24,7 @@ export default function App() {
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
             <h1 className="font-serif text-5xl text-sky-200 mb-2">Cipher</h1>
-            <p className="text-slate-400 text-sm">
-              Encrypted messaging. Zero data.
-            </p>
+            <p className="text-slate-400 text-sm">Encrypted messaging. Zero data.</p>
           </div>
           <Onboarding onOnboard={handleOnboard} />
         </div>
@@ -44,9 +42,7 @@ export default function App() {
             <ModeSwitcher current={mode} onChange={setMode} />
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-sm font-mono text-sky-300">
-              {identity.username}
-            </span>
+            <span className="text-sm font-mono text-sky-300">{identity.username}</span>
             <button
               onClick={handleLogout}
               className="text-xs text-slate-500 hover:text-red-400 transition-colors px-2 py-1 rounded"

@@ -1,12 +1,5 @@
 import type { EncryptedPayload } from "./types";
-import {
-  hkdf,
-  base64url,
-  base64urlDecode,
-  concat,
-  encodeText,
-  decodeText,
-} from "./utils";
+import { hkdf, base64url, base64urlDecode, concat, encodeText, decodeText } from "./utils";
 import { computeSharedSecret, generateEphemeralKeypair } from "./identity";
 
 const AES_TAG_LENGTH = 128;
@@ -29,16 +22,11 @@ export async function zeroEncrypt(
 ): Promise<EncryptedPayload> {
   const ephemeral = generateEphemeralKeypair();
 
-  const sharedSecret = computeSharedSecret(
-    ephemeral.privateKey,
-    recipientPublicKeyRaw
-  );
+  const sharedSecret = computeSharedSecret(ephemeral.privateKey, recipientPublicKeyRaw);
 
   const keyBytes = await hkdf(sharedSecret, ENCRYPTION_INFO, 32);
 
-  const aesKey = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, [
-    "encrypt",
-  ]);
+  const aesKey = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["encrypt"]);
 
   const nonce = crypto.getRandomValues(new Uint8Array(AES_IV_LENGTH));
 
@@ -70,26 +58,21 @@ export async function zeroDecrypt(
   payload: EncryptedPayload,
   recipientPrivateKey: Uint8Array
 ): Promise<string> {
-  const sharedSecret = computeSharedSecret(
-    recipientPrivateKey,
-    payload.ephemeralPubKey
-  );
+  const sharedSecret = computeSharedSecret(recipientPrivateKey, payload.ephemeralPubKey);
 
   const keyBytes = await hkdf(sharedSecret, ENCRYPTION_INFO, 32);
 
-  const aesKey = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, [
-    "decrypt",
-  ]);
+  const aesKey = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"]);
 
   const plaintext = new Uint8Array(
     await crypto.subtle.decrypt(
       {
         name: "AES-GCM",
-        iv: payload.nonce,
+        iv: new Uint8Array(payload.nonce),
         tagLength: AES_TAG_LENGTH,
       },
       aesKey,
-      payload.ciphertext
+      new Uint8Array(payload.ciphertext)
     )
   );
 

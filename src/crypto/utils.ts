@@ -4,7 +4,7 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
 /** Encode a string to Uint8Array */
-export function encodeText(s: string): Uint8Array {
+export function encodeText(s: string): Uint8Array<ArrayBuffer> {
   return encoder.encode(s);
 }
 
@@ -20,14 +20,14 @@ export function base64url(data: Uint8Array): string {
 }
 
 /** Base64url decode */
-export function base64urlDecode(s: string): Uint8Array {
+export function base64urlDecode(s: string): Uint8Array<ArrayBuffer> {
   s = s.replace(/-/g, "+").replace(/_/g, "/");
   while (s.length % 4) s += "=";
   return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 }
 
 /** Concatenate two Uint8Arrays */
-export function concat(a: Uint8Array, b: Uint8Array): Uint8Array {
+export function concat(a: Uint8Array, b: Uint8Array): Uint8Array<ArrayBuffer> {
   const result = new Uint8Array(a.length + b.length);
   result.set(a);
   result.set(b, a.length);
@@ -46,7 +46,7 @@ const PBKDF2_ITERATIONS = 600_000;
 const KEY_LENGTH = 256; // bits
 
 /** Derive a master secret (256-bit) from a passphrase using PBKDF2-SHA256 */
-export async function deriveMasterSecret(passphrase: string): Promise<Uint8Array> {
+export async function deriveMasterSecret(passphrase: string): Promise<Uint8Array<ArrayBuffer>> {
   const keyMaterial = await crypto.subtle.importKey(
     "raw",
     encodeText(passphrase.normalize("NFKC")),
@@ -74,14 +74,10 @@ export async function hkdf(
   ikm: Uint8Array,
   info: string,
   length: number = 32
-): Promise<Uint8Array> {
-  const key = await crypto.subtle.importKey(
-    "raw",
-    ikm,
-    "HKDF",
-    false,
-    ["deriveBits"]
-  );
+): Promise<Uint8Array<ArrayBuffer>> {
+  const key = await crypto.subtle.importKey("raw", new Uint8Array(ikm), "HKDF", false, [
+    "deriveBits",
+  ]);
 
   const bits = await crypto.subtle.deriveBits(
     {
@@ -98,6 +94,6 @@ export async function hkdf(
 }
 
 /** Hash data with SHA-256 */
-export async function sha256(data: Uint8Array): Promise<Uint8Array> {
-  return new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+export async function sha256(data: Uint8Array): Promise<Uint8Array<ArrayBuffer>> {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", new Uint8Array(data)));
 }
